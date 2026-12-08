@@ -1,0 +1,69 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, phoneSecond, email, addresses } from "../data/site";
+---
+<section id="contacts" class="cnt" data-rec="UX-R005,UX-R007,S-GR001" aria-labelledby="contacts-title">
+  <div class="container cnt__grid">
+    <div class="cnt__head">
+      <h2 id="contacts-title">Адреси і зв’язок</h2>
+      <p class="lead">Зателефонуйте, і ми підкажемо, на яку адресу їхати з вашою задачею.</p>
+      <div class="cnt__actions">
+        <a class="btn btn--light btn--lg" href={phoneMain.href}><Icon name="phone" /><span class="tnum">{phoneMain.short}</span></a>
+        <a class="btn btn--light btn--lg cnt__second" href={phoneSecond.href}><Icon name="phone" /><span class="tnum">{phoneSecond.short}</span></a>
+      </div>
+      <a class="cnt__mail" href={email.href}><Icon name="mail" />{email.display}</a>
+    </div>
+
+    <ul class="cnt__addr" aria-label="Адреси СТО Авто у Львові">
+      {addresses.map((a) => (
+        <li>
+          <address class="cnt__street">{a.street}</address>
+          <span class="cnt__city">Львів</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cnt { background: var(--color-accent); color: var(--color-on-accent); padding-block: var(--section-gap); }
+  .cnt__grid { display: grid; gap: var(--space-2xl); }
+  .cnt__head { display: grid; gap: var(--space-lg); align-content: start; justify-items: start; }
+  .cnt__head .lead { color: var(--color-on-accent-muted); max-width: 30ch; }
+  .cnt__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+  .cnt__actions .btn:focus-visible, .cnt__mail:focus-visible { outline-color: var(--color-on-accent); box-shadow: none; }
+  .cnt__second { background: transparent; color: var(--color-on-accent); box-shadow: inset 0 0 0 2px var(--color-on-accent); }
+  .cnt__second:hover { background: var(--color-accent-hover); }
+  .cnt__mail {
+    display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--hit);
+    color: var(--color-on-accent); font-weight: var(--weight-strong);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-on-accent-muted);
+    overflow-wrap: anywhere;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
+  }
+  .cnt__mail:hover { text-decoration-color: var(--color-on-accent); }
+  .cnt__mail :global(svg) { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .cnt__addr { list-style: none; border-top: var(--line-w) solid var(--color-on-accent); }
+  .cnt__addr li {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg);
+    padding-block: var(--space-lg);
+    border-bottom: 1px solid var(--color-on-accent-muted);
+  }
+  .cnt__street {
+    font-style: normal; font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-address); line-height: 1.05; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; min-width: 0;
+  }
+  .cnt__city { color: var(--color-on-accent-muted); font-size: var(--text-md); }
+
+  @media (min-width: 60rem) {
+    .cnt__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-2xl); align-items: start; }
+    .cnt__addr li { padding-block: var(--space-xl); }
+  }
+  @media (max-width: 39.99rem) {
+    .cnt__actions { display: grid; width: 100%; }
+    .cnt__actions .btn { justify-content: center; }
+  }
+</style>

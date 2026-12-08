@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, phoneSecond } from "../data/site";
+---
+<aside id="call-bar" class="callbar" data-call-bar data-rec="UX-R002" aria-label="Подзвонити в СТО Авто">
+  <a class="callbar__btn callbar__btn--main" href={phoneMain.href}><Icon name="phone" /><span class="tnum">{phoneMain.short}</span></a>
+  <a class="callbar__btn" href={phoneSecond.href}><Icon name="phone" /><span class="tnum">{phoneSecond.short}</span></a>
+</aside>
+
+<style>
+  .callbar { display: none; }
+  @media (max-width: 59.99rem) {
+    .callbar {
+      position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky);
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-line);
+      transition: transform var(--dur-bar) var(--ease-out), visibility 0s linear 0s;
+    }
+    .callbar:global(.is-hidden) {
+      transform: translateY(100%); visibility: hidden;
+      transition: transform var(--dur-bar) var(--ease-in), visibility 0s linear var(--dur-bar);
+    }
+    :global(body) { padding-bottom: calc(var(--hit-lg) + env(safe-area-inset-bottom, 0px)); }
+  }
+  .callbar__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+    min-height: var(--hit-lg); padding-inline: var(--space-xs);
+    font-weight: var(--weight-strong); font-size: var(--text-md);
+    color: var(--color-text); text-decoration: none; white-space: nowrap;
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .callbar__btn :global(svg) { width: 18px; height: 18px; flex-shrink: 0; }
+  .callbar__btn:active { background: var(--color-bg); }
+  .callbar__btn--main { background: var(--color-accent); color: var(--color-on-accent); }
+  .callbar__btn--main:active { background: var(--color-accent-hover); }
+  .callbar__btn:focus-visible { outline-offset: -5px; }
+  @media (max-width: 22rem) {
+    .callbar__btn :global(svg) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .callbar, .callbar:global(.is-hidden) { transition: none; }
+  }
+</style>

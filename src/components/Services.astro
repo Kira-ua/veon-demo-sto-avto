@@ -1,0 +1,136 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { services, phoneMain, futureNote } from "../data/site";
+---
+<section id="services" class="svc" data-rec="UX-R003,VD-R005" aria-labelledby="services-title">
+  <div class="container">
+    <div class="svc__head">
+      <h2 id="services-title">Що ремонтуємо</h2>
+      <p class="lead">Легкові авто: вітчизняні та іномарки, з бензиновим і дизельним двигуном.</p>
+    </div>
+
+    <div class="svc__diag">
+      <div class="svc__diag-text">
+        <h3 class="svc__diag-title">Не знаєте причину? Почніть з електронної діагностики.</h3>
+        <p>Розкажіть телефоном, що відбувається з авто, і ми підкажемо, з чого почати. Зайвих послуг не нав’язуємо.</p>
+      </div>
+      <a class="btn btn--lg svc__diag-call" href={phoneMain.href}><Icon name="phone" /><span class="tnum">{phoneMain.short}</span></a>
+    </div>
+
+    <div class="svc__index" data-svc>
+      {services.map((s, i) => (
+        <div class:list={["svc__item", { "is-open": i === 0 }]} data-svc-item>
+          <h3 class="svc__name">
+            <button class="svc__btn" type="button" id={`svc-btn-${s.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`svc-panel-${s.id}`}>
+              <span>{s.name}</span>
+              <span class="svc__mark" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="svc__panel" id={`svc-panel-${s.id}`} role="region" aria-labelledby={`svc-btn-${s.id}`}>
+            <ul class="svc__subs">
+              {s.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="svc__note">Вартість назвемо телефоном і погодимо з вами до початку робіт.</p>
+            <a class="btn svc__call" href={phoneMain.href}>
+              <Icon name="phone" />
+              <span class="tnum"><span class="visually-hidden">Подзвонити щодо послуги «{s.name}»: </span>{phoneMain.short}</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="svc__all"><FutureLink note={futureNote}>Усі послуги</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .svc { background: var(--color-surface); padding-block: var(--section-gap); }
+  .svc__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .svc__head .lead { color: var(--color-muted); }
+
+  /* Diagnostics entry: the only amber on the page (fault signal). */
+  .svc__diag {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-lg) var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-signal); color: var(--color-on-signal);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-2xl);
+  }
+  .svc__diag-text { display: grid; gap: var(--space-sm); max-width: 60ch; }
+  .svc__diag-title { font-size: var(--text-title); font-weight: var(--weight-display); max-width: 32ch; }
+
+  /* The index: twelve group names set large, no cards, no icons. */
+  .svc__index { border-top: var(--line-w) solid var(--color-text); }
+  .svc__name { max-width: none; font-size: var(--text-title); }
+  .svc__btn {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+    width: 100%; min-height: var(--hit-lg); padding: var(--space-md) 0;
+    border: 0; border-bottom: 1px solid var(--color-line);
+    background: transparent; color: var(--color-text);
+    font: inherit; font-family: var(--font-display); font-weight: var(--weight-strong);
+    text-align: left; letter-spacing: -0.01em; line-height: 1.15;
+    cursor: pointer;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .svc__btn:hover { color: var(--color-accent); }
+  .svc__btn:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--color-focus-inner); }
+  .svc__mark { position: relative; flex-shrink: 0; width: 20px; height: 20px; }
+  .svc__mark::before, .svc__mark::after {
+    content: ""; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: currentColor;
+    transition: transform var(--dur-panel) var(--ease-out);
+  }
+  .svc__mark::after { transform: rotate(90deg); }
+  .svc__item.is-open .svc__mark::after { transform: rotate(0deg); }
+  .svc__item.is-open .svc__btn { color: var(--color-accent); }
+
+  .svc__panel { display: grid; gap: var(--space-lg); padding: var(--space-lg) 0 var(--space-xl); }
+  :global(.js) .svc__panel { display: none; }
+  :global(.js) .svc__item.is-open .svc__panel { display: grid; animation: panel-in var(--dur-panel) var(--ease-out); }
+  .svc__subs { list-style: none; display: grid; }
+  .svc__subs li {
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--text-lead);
+  }
+  .svc__subs li:first-child { padding-top: 0; }
+  .svc__note { color: var(--color-muted); max-width: 44ch; }
+  .svc__call { justify-self: start; }
+  .svc__all { margin-top: var(--space-xl); }
+
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Desktop: the list on the left, the open group in a sticky panel on the right. */
+  @media (min-width: 60rem) {
+    .svc__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-2xl); }
+    .svc__head .lead { padding-bottom: var(--space-xs); }
+    :global(.js) .svc__index {
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-auto-rows: auto; column-gap: var(--space-2xl);
+      align-items: start;
+    }
+    :global(.js) .svc__item { display: contents; }
+    :global(.js) .svc__name { grid-column: 1; }
+    :global(.js) .svc__panel {
+      grid-column: 2; grid-row: 1 / span 12;
+      position: sticky; top: calc(var(--header-h) + var(--space-lg));
+      padding: var(--space-xl);
+      background: var(--color-bg);
+      margin-top: var(--space-lg);
+    }
+    :global(.js) .svc__btn { padding-block: var(--space-xs); min-height: var(--hit); }
+    :global(.js) .svc__item.is-open .svc__mark::before { transform: rotate(0); }
+    :global(.js) .svc__mark::after { display: none; }
+    :global(.js) .svc__mark::before { width: 20px; transform: scaleX(.5); transform-origin: right center; }
+    :global(.js) .svc__item.is-open .svc__mark::before { transform: none; }
+  }
+  @media (max-width: 47.99rem) {
+    .svc__diag { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
+    .svc__diag-call { justify-self: stretch; justify-content: center; }
+    .svc__call { justify-self: stretch; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .svc__item.is-open .svc__panel { animation: none; }
+  }
+</style>

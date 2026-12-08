@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain, phoneSecond } from "../data/site";
+---
+<section id="top" class="hero" data-rec="UX-R001,SEO-R002,VD-R001,VD-R006,S-GR002,S-MR002" aria-labelledby="hero-title">
+  <div class="container hero__text">
+    <h1 id="hero-title">Автосервіс у Львові, де кожен етап ремонту погоджують з вами</h1>
+    <p class="lead hero__lead">СТО повного циклу для легкових авто з бензиновим і дизельним двигуном: вартість погоджуємо до початку робіт, на роботу даємо гарантію 6–12&nbsp;місяців, три адреси у&nbsp;Львові.</p>
+  </div>
+
+  <div class="hero__band" data-hero-band>
+    <div class="container hero__band-in">
+      <a class="hero__call" href={phoneMain.href}>
+        <span class="hero__num tnum"><span class="visually-hidden">Подзвонити: </span>{phoneMain.short}</span>
+        <span class="hero__call-label" aria-hidden="true">Подзвонити <Icon name="arrow-right" class="hero__arrow" /></span>
+      </a>
+      <div class="hero__alt">
+        <p class="hero__or">або <a class="hero__second tnum" href={phoneSecond.href}>{phoneSecond.short}</a></p>
+        <a class="hero__more" href="#services">Що ремонтуємо <Icon name="arrow-down" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(var(--space-xl), 4vw, var(--space-2xl)); }
+  .hero__text { display: grid; gap: var(--space-lg); padding-bottom: clamp(var(--space-xl), 4vw, var(--space-2xl)); }
+  .hero h1 { max-width: 21ch; hyphens: manual; text-wrap: balance; }
+  .hero__lead { max-width: 56ch; color: var(--color-text); }
+
+  /* The call band: the phone number is the picture of the first screen. */
+  .hero__band {
+    background: var(--color-accent); color: var(--color-on-accent);
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .hero__band:has(.hero__call:hover) { background: var(--color-accent-hover); }
+  .hero__band-in {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end; column-gap: var(--space-xl); row-gap: var(--space-md);
+    padding-block: var(--space-xl);
+  }
+  .hero__call {
+    display: grid; justify-items: start; gap: var(--space-xs);
+    min-width: 0; color: inherit; text-decoration: none;
+    transform-origin: left center;
+    transition: transform var(--dur-micro) var(--ease-out);
+  }
+  .hero__call:active { transform: scale(.99); }
+  .hero__num {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-phone); line-height: 1; letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .hero__call-label {
+    display: inline-flex; align-items: center; gap: var(--space-sm);
+    font-size: var(--text-lead); font-weight: var(--weight-strong);
+  }
+  .hero__call-label :global(.hero__arrow) { width: 24px; height: 24px; transition: transform var(--dur-short) var(--ease-out); }
+  .hero__call:hover :global(.hero__arrow), .hero__call:focus-visible :global(.hero__arrow) { transform: translateX(6px); }
+  .hero__call:focus-visible { outline-color: var(--color-on-accent); outline-offset: 6px; box-shadow: none; }
+
+  .hero__alt { display: grid; justify-items: start; gap: 0; padding-bottom: var(--space-2xs); }
+  .hero__second, .hero__more {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    min-height: var(--hit);
+    color: var(--color-on-accent); font-weight: var(--weight-strong);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-on-accent-muted);
+    white-space: nowrap;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
+  }
+  .hero__or { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-lead); font-weight: var(--weight-strong); }
+  .hero__more :global(svg) { width: 18px; height: 18px; }
+  .hero__second:hover, .hero__more:hover { text-decoration-color: var(--color-on-accent); }
+  .hero__second:focus-visible, .hero__more:focus-visible { outline-color: var(--color-on-accent); box-shadow: none; }
+
+  @media (max-width: 79.99rem) {
+    .hero__band-in { grid-template-columns: minmax(0, 1fr); }
+    .hero__alt { display: flex; flex-wrap: wrap; column-gap: var(--space-xl); }
+  }
+  @media (max-width: 39.99rem) {
+    .hero__text { gap: var(--space-md); padding-bottom: var(--space-xl); }
+    .hero h1 { hyphens: auto; }
+    .hero__band-in { padding-block: var(--space-lg); row-gap: var(--space-xs); }
+    .hero__alt { column-gap: var(--space-lg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__call:active { transform: none; }
+    .hero__call:hover :global(.hero__arrow) { transform: none; }
+  }
+</style>

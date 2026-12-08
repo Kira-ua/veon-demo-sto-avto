@@ -1,0 +1,114 @@
+---
+import Icon from "./Icon.astro";
+import { phoneMain } from "../data/site";
+---
+<section id="process" class="proc" data-rec="UX-R004,UX-R006" aria-labelledby="process-title">
+  <div class="container proc__grid">
+    <div class="proc__head">
+      <h2 id="process-title">Від дзвінка до видачі авто</h2>
+      <p class="lead">Сині кроки: тут рішення за вами. Без вашого «так» ремонт далі не йде.</p>
+    </div>
+
+    <ol class="proc__steps" data-reveal="line">
+      <li class="step step--yours" data-reveal="strip">
+        <div class="step__strip reveal-strip">
+          <h3>Ви дзвоните</h3>
+          <p>Розкажіть, що відбувається з авто, і ми підкажемо, на яку з трьох адрес їхати.</p>
+          <a class="btn btn--light step__call" href={phoneMain.href}><Icon name="phone" /><span class="tnum">{phoneMain.short}</span></a>
+        </div>
+      </li>
+      <li class="step">
+        <h3>Консультація</h3>
+        <p>Майстер пояснює, що варто перевірити і навіщо. Зайвих послуг не нав’язуємо.</p>
+      </li>
+      <li class="step step--yours" data-reveal="strip">
+        <div class="step__strip reveal-strip">
+          <h3>Огляд: ви погоджуєте вартість</h3>
+          <p>Після огляду називаємо роботи та їхню вартість. Ремонт починаємо лише після вашого погодження.</p>
+        </div>
+      </li>
+      <li class="step" data-reveal="strip">
+        <h3>Ремонт</h3>
+        <p>Ви можете зайти в робочу зону або отримати фотозвіт. Терміни дотримуємо, а за затримку з вини сервісу компенсуємо.</p>
+        <div class="step__strip step__strip--inline reveal-strip" style="--reveal-delay: 120ms">
+          <p class="step__yours">Кожен наступний етап робіт ви погоджуєте окремо.</p>
+        </div>
+      </li>
+      <li class="step">
+        <h3>Контрольні тести</h3>
+        <p>Перевіряємо результат перед видачею. Наше правило: ремонтувати з першої спроби.</p>
+      </li>
+      <li class="step">
+        <h3>Видача авто</h3>
+        <p>Забираєте авто з гарантією на роботу від 6 до 12 місяців, залежно від виду ремонту.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc { padding-block: var(--section-gap); }
+  .proc__grid { display: grid; gap: var(--space-xl); }
+  .proc__head { display: grid; gap: var(--space-md); align-content: start; }
+  .proc__head .lead { color: var(--color-muted); max-width: 34ch; }
+
+  /* One graphite line through the repair; the steps hang on it. */
+  .proc__steps {
+    --node: 32px;
+    --rail: 56px;
+    position: relative; list-style: none; counter-reset: step;
+    display: grid; gap: var(--space-xl);
+  }
+  .proc__steps::before {
+    content: ""; position: absolute; left: calc(var(--node) / 2 - 1px); top: var(--space-xs); bottom: var(--space-xs);
+    width: var(--line-w); background: var(--color-text);
+    transform-origin: top center;
+  }
+  .step { position: relative; counter-increment: step; display: grid; gap: var(--space-sm); padding-left: var(--rail); }
+  .step::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center; width: var(--node); height: var(--node);
+    background: var(--color-text); color: var(--color-bg);
+    font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--radius);
+  }
+  .step h3 { font-size: var(--text-title); }
+  .step > p { max-width: 58ch; }
+  .step--yours::before { background: var(--color-accent); color: var(--color-on-accent); }
+
+  /* Signature: the blue strips where the decision is yours. */
+  .step__strip {
+    display: grid; gap: var(--space-sm); justify-items: start;
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--color-accent); color: var(--color-on-accent);
+    border-radius: var(--radius);
+  }
+  .step__strip p { max-width: 58ch; color: var(--color-on-accent-muted); }
+  .step__strip h3 { color: var(--color-on-accent); }
+  .step__strip--inline { margin-top: var(--space-xs); padding-block: var(--space-md); }
+  .step__strip--inline .step__yours { color: var(--color-on-accent); font-weight: var(--weight-strong); font-size: var(--text-lead); }
+  .step__call { margin-top: var(--space-xs); }
+  .step__call:focus-visible { outline-color: var(--color-on-accent); box-shadow: none; }
+
+  @media (min-width: 60rem) {
+    .proc__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-2xl); align-items: start; }
+    .proc__head { position: sticky; top: calc(var(--header-h) + var(--space-xl)); }
+    .proc__steps { --rail: 72px; }
+    /* The line draws itself once, desktop only. */
+    :global(.js) .proc__steps:not(:global(.is-visible))::before { transform: scaleY(0); }
+    .proc__steps::before { transition: transform var(--dur-line) var(--ease-out); }
+  }
+  @media (max-width: 59.99rem) {
+    .step__strip { --dur-strip: 350ms; }
+  }
+  @media (max-width: 39.99rem) {
+    .proc__steps { --node: 28px; --rail: 44px; gap: var(--space-lg); }
+    .step__strip { padding: var(--space-md) var(--space-lg); }
+    .step__call { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .proc__steps::before { transform: none !important; transition: none; }
+  }
+</style>

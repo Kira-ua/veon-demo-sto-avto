@@ -1,0 +1,136 @@
+/* Hallmark · shape: custom (counter hero, service index, repair workflow, address band) · genre: editorial · theme: custom · job: book · idea: "Синій СТО Авто з'являється лише там, де рішення за вами: дзвінок і погодження кожного етапу" · vibe: "чесна майстерня, великий шрифт, синій як дія"
+ * paper: #ECEEF1 · accent: #1C1FC2 · display: Geologica · body: IBM Plex Sans · hero: counter, H1 на сталі + синя смуга з номером 063 на всю ширину · nav: біла закріплена шапка з кнопкою 063 · footer: світлий, логотип, контакти, FutureLink · imagery: none · signature: сині смуги «Ви погоджуєте» на лінії ремонту
+ * axes: light/grotesk-heavy/chromatic-blue · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no client photos), the phone number and the blue decision strips carry the page instead of pictures */
+/* Hallmark · waive 7b · --color-surface and --color-on-accent are #FFFFFF from the approved concept palette (veon-concept colors) · the white header keeps the client logo legible and white text on the blue phone number band is the decision colour */
+/* Hallmark · waive 23 · the blue phone number band under the hero is about 31% of the 1280x800 fold, posture committed · concept.md makes the full-width blue band with the 063 phone number the picture of the first screen (no client photos), blue means your decision, and below the fold the accent drops to buttons and decision strips */
+/* Hallmark · answered F4 · the white button lives only on the blue address band and blue decision strips, where a blue primary would vanish; on steel and white the blue phone button is the only filled primary */
+
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts). */
+@font-face {
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-cyrillic-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric fallback so the swap does not shift the hero. */
+@font-face {
+  font-family: "Geologica Fallback";
+  src: local("Arial");
+  size-adjust: 108%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+
+:root {
+  /* Colour roles (concept.md § Дизайн-система). Blue = your action or your «так», amber = fault signal, graphite and steel = the workshop. */
+  --color-bg: #ECEEF1;            /* steel paper */
+  --color-surface: #FFFFFF;
+  --color-text: #16181C;          /* graphite */
+  --color-muted: #50545B;
+  --color-line: #C4C8CF;
+  --color-accent: #1C1FC2;        /* action / brand blue */
+  --color-accent-hover: #12148C;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-on-accent-muted: #D3D5F7;
+  --color-signal: #F2A60D;        /* diagnostics only */
+  --color-on-signal: #16181C;
+  --color-focus-inner: #FFFFFF;
+  --color-focus: #16181C;
+
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* Type scale, 390 → 1440 */
+  --text-phone: clamp(2rem, 11.4vw, 7rem);
+  --text-display: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+  --text-section: clamp(2rem, 1.3rem + 2.9vw, 3.5rem);
+  --text-address: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  --text-title: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.3vw, 1.3125rem);
+  --text-md: clamp(1.0625rem, 1.02rem + 0.1vw, 1.125rem);
+  --text-sm: 0.9375rem;
+
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 700;
+
+  /* Spacing: multiples of 8 */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 104px;
+  --space-4xl: 160px;
+
+  --space: clamp(20px, 5vw, 80px);  /* page gutter (base name) */
+  --container: 1280px;
+  --gap-columns: 24px;
+  --section-gap: clamp(64px, 3rem + 6vw, 160px);
+
+  --radius: 2px;
+  --line-w: 2px;
+  --header-h: 72px;
+  --hit: 48px;
+  --hit-lg: 52px;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-menu: 400;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --dur-micro: 120ms;
+  --dur-short: 180ms;
+  --dur-panel: 220ms;
+  --dur-bar: 280ms;
+  --dur-strip: 500ms;
+  --dur-line: 700ms;
+  --dur: 500ms;
+}
+
+@media (max-width: 59.99rem) {
+  :root { --header-h: 64px; }
+}
+@media (pointer: coarse) {
+  :root { --hit-lg: 56px; }
+}

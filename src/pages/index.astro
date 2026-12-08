@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Contacts from "../components/Contacts.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import CallBar from "../components/CallBar.astro";
+import { phoneMain, phoneSecond, email, addresses } from "../data/site";
+
+const title = "СТО Авто — автосервіс у Львові: ремонт і ТО легкових авто";
+const description = "СТО повного циклу у Львові: ТО, електронна діагностика, ходова, двигун, кузов і фарбування. Вартість погоджуємо до робіт, гарантія 6–12 міс. Тел. 063 392 82 97";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  name: "СТО Авто",
+  telephone: [phoneMain.display, phoneSecond.display],
+  email: email.display,
+  areaServed: "Львів",
+  address: addresses.map((a) => ({ "@type": "PostalAddress", streetAddress: a.full, addressLocality: "Львів", addressCountry: "UA" })),
+};
+---
+<Base lang="uk" locale="uk_UA" title={title} description={description} rec="SEO-R001,SP-R001,VD-R003,VD-R004">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader slot="header" />
+  <Hero />
+  <Services />
+  <Process />
+  <Contacts />
+  <SiteFooter slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script src="../scripts/site.ts"></script>
